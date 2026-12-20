@@ -9,7 +9,7 @@ realizzate a mano da Matteo (IV Com. Porcia).
   fantasie, fotografie e testi della homepage; anteprima dei contenuti nascosti.
 - **Dati e foto** su Supabase: le modifiche dalla dashboard compaiono subito sul
   sito, senza bisogno di un nuovo deploy.
-- **Pubblicazione** automatica su GitHub Pages tramite GitHub Actions.
+- **Pubblicazione** su GitHub Pages dalla cartella `docs/` della repository (pubblica).
 
 Stack: React 19, TypeScript, Vite, Tailwind CSS 4, Supabase, Lucide, React Router.
 
@@ -31,7 +31,7 @@ Stack: React 19, TypeScript, Vite, Tailwind CSS 4, Supabase, Lucide, React Route
 ├── supabase/migrations/
 │   ├── 0001_schema.sql  tabelle, relazioni, Row Level Security, Storage
 │   └── 0002_seed.sql    contenuti iniziali
-└── .github/workflows/deploy.yml
+└── docs/                sito compilato, pubblicato da GitHub Pages (non modificare a mano)
 ```
 
 ## Database
@@ -93,21 +93,23 @@ npm run dev                  # http://localhost:5173  (dashboard: /admin)
 npm run build                # controllo tipi + build di produzione in dist/
 ```
 
-### 3. GitHub e GitHub Pages
+### 3. Pubblicazione (GitHub Pages)
 
-1. Carica il progetto nella repository `tracolla-per-chitarra`.
-2. **Settings → Secrets and variables → Actions → Variables**: crea
-   `VITE_SUPABASE_URL` e `VITE_SUPABASE_ANON_KEY`.
-3. **Settings → Pages → Source**: *GitHub Actions*.
-4. Ogni push su `main` ricostruisce e pubblica il sito
-   (`.github/workflows/deploy.yml`). Si può anche avviare a mano da *Actions*.
+La repository è pubblica: nel codice non ci sono segreti (la chiave Supabase
+inclusa nel sito è quella pubblica, protetta dalle regole RLS).
 
-> **Repository privata + GitHub Pages**: con il piano **GitHub Free** Pages
-> funziona solo per repository **pubbliche**. Per pubblicare da una repository
-> privata serve **GitHub Pro** (o Team/Enterprise). Il sito pubblicato è comunque
-> pubblico; resta privato solo il codice. In alternativa: repository pubblica
-> (nel codice non ci sono segreti), oppure un altro hosting statico gratuito
-> (Cloudflare Pages, Netlify) collegato alla repository privata.
+GitHub Pages è impostato su **Settings → Pages → Deploy from a branch →
+`main` / `docs`**. Indirizzo: <https://matteodpksp-prog.github.io/tracolla-per-chitarra/>
+
+**Le modifiche a modelli, colori, foto e testi fatte dalla dashboard sono subito
+online: non serve fare nulla.** Solo se cambi il *codice* del sito:
+
+```bash
+npm run build                 # rigenera la cartella docs/
+git add -A && git commit -m "Aggiorna il sito" && git push
+```
+
+Dopo circa un minuto GitHub Pages pubblica la nuova versione.
 
 ---
 

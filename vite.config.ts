@@ -2,10 +2,12 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import tailwindcss from '@tailwindcss/vite'
 
-// VITE_BASE_PATH viene impostato dalla GitHub Action (es. "/tracolla-per-chitarra/").
-// In locale il sito è servito dalla radice "/".
-export default defineConfig({
-  base: process.env.VITE_BASE_PATH || '/',
+// Il sito è pubblicato da GitHub Pages su
+// https://matteodpksp-prog.github.io/tracolla-per-chitarra/
+// partendo dalla cartella docs/ (generata da `npm run build`).
+// In sviluppo (`npm run dev`) il sito è servito dalla radice "/".
+export default defineConfig(({ command }) => ({
+  base: command === 'build' ? '/tracolla-per-chitarra/' : '/',
   plugins: [react(), tailwindcss()],
-  build: { chunkSizeWarningLimit: 600 },
-})
+  build: { outDir: 'docs', emptyOutDir: true, chunkSizeWarningLimit: 600 },
+}))
