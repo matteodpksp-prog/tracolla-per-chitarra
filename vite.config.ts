@@ -6,8 +6,8 @@ import tailwindcss from '@tailwindcss/vite'
 // https://matteodpksp-prog.github.io/tracolla-per-chitarra/
 // partendo dalla cartella docs/ (generata da `npm run build`).
 // In sviluppo (`npm run dev`) il sito è servito dalla radice "/".
-export default defineConfig(({ command }) => ({
-  base: command === 'build' ? '/tracolla-per-chitarra/' : '/',
+export default defineConfig(({ command, isPreview }) => ({
+  base: command === 'build' || isPreview ? '/tracolla-per-chitarra/' : '/',
   plugins: [react(), tailwindcss()],
   build: { outDir: 'docs', emptyOutDir: true, chunkSizeWarningLimit: 600 },
 }))
