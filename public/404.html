@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8" />
+    <title>Tracolla per Chitarra</title>
+    <script>
+      // Rotte della SPA su GitHub Pages (es. /tracolla-per-chitarra/modelli/xyz):
+      // salva il percorso e torna alla radice del sito, che lo ripristina.
+      // La radice è il primo segmento del percorso (nome della repository).
+      sessionStorage.setItem('spa-redirect', location.pathname + location.search + location.hash);
+      var parts = location.pathname.split('/').filter(Boolean);
+      var isProjectSite = location.hostname.endsWith('github.io') && parts.length > 0;
+      location.replace(isProjectSite ? '/' + parts[0] + '/' : '/');
+    </script>
+  </head>
+  <body></body>
+</html>

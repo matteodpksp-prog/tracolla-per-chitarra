@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/dm-sans';
+
+/* Palette: beige, crema e marrone della locandina, più tre accenti presi
+   direttamente dai tessuti delle tracolle (indaco, salvia, terracotta). */
+@theme {
+  --color-cream: #f4ede2;
+  --color-paper: #fbf8f2;
+  --color-sand: #e8dcc8;
+  --color-line: #d6c4a6;
+  --color-ink: #33241a;
+  --color-bark: #5a4130;
+  --color-muted: #7a6350;
+  --color-indigo: #3f4a8a;
+  --color-sage: #8a977f;
+  --color-terracotta: #a9472a;
+
+  --font-display: 'Fraunces Variable', Georgia, serif;
+  --font-sans: 'DM Sans Variable', system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+  }
+  body {
+    @apply bg-cream font-sans text-ink antialiased;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-terracotta);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  [id] { scroll-margin-top: 5rem; }
+  dialog::backdrop { background: rgb(51 36 26 / 0.7); }
+}
+
+@layer components {
+  /* "Cucitura": linea tratteggiata che richiama le impunture delle tracolle */
+  .stitch {
+    border-top: 2px dashed var(--color-line);
+  }
+  .stitch-box {
+    position: relative;
+  }
+  .stitch-box::after {
+    content: '';
+    position: absolute;
+    inset: 8px;
+    border: 1.5px dashed rgb(90 65 48 / 0.35);
+    border-radius: inherit;
+    pointer-events: none;
+  }
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.2em] text-muted;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-semibold tracking-wide transition-colors disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary { @apply bg-ink text-paper hover:bg-bark; }
+  .btn-outline { @apply border border-ink/30 text-ink hover:border-ink hover:bg-ink/5; }
+  .btn-light { @apply bg-paper text-ink hover:bg-sand; }
+
+  /* Nel JSX: className="btn btn-primary" */
+
+  /* Dashboard */
+  .field-label { @apply mb-1.5 block text-sm font-semibold text-bark; }
+  .field-hint { @apply mt-1 text-xs text-muted; }
+  .input {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2.5 text-base text-ink placeholder:text-muted/60 focus:border-bark focus:outline-none focus:ring-2 focus:ring-bark/20 sm:text-sm;
+  }
+  .card { @apply rounded-2xl border border-line/70 bg-paper p-5 sm:p-6; }
+  .icon-btn {
+    @apply inline-flex h-9 w-9 items-center justify-center rounded-full text-bark transition-colors hover:bg-sand disabled:opacity-30 disabled:hover:bg-transparent;
+  }
+}
