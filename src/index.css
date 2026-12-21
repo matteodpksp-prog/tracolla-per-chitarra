@@ -139,9 +139,11 @@
   .marquee-track {
     display: flex;
     width: max-content;
-    animation: marquee 38s linear infinite;
+    animation: marquee 60s linear infinite;
   }
-  .marquee:hover .marquee-track { animation-play-state: paused; }
+  @media (hover: hover) and (pointer: fine) {
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+  }
 
   /* Schede: si sollevano leggermente al passaggio */
   .lift {
@@ -216,10 +218,10 @@
   }
   .motion .hero-photo { animation: fade-in 0.8s ease both; }
   .motion .hero-photo img,
-  .nudge,
-  .marquee-track {
+  .nudge {
     animation: none !important;
   }
+  .marquee-track { animation-duration: 80s !important; }
   .motion .menu-item { animation: fade-in 0.35s ease both; }
   dialog[open] { animation: fade-in 0.3s ease; }
   .lift { transition: none; }
@@ -252,6 +254,6 @@
     animation-duration: 2.6s;
   }
   .marquee-track {
-    animation-duration: 48s;
+    animation-duration: 72s;
   }
 }
