@@ -18,18 +18,25 @@ export function Header() {
   const { isVisibleSection } = useSite()
   const location = useLocation()
   useEffect(() => setOpen(false), [location])
+  const [scrolled, setScrolled] = useState(false)
+  useEffect(() => {
+    const on = () => setScrolled(window.scrollY > 12)
+    on()
+    window.addEventListener('scroll', on, { passive: true })
+    return () => window.removeEventListener('scroll', on)
+  }, [])
 
   const links = LINKS.filter((l) => isVisibleSection(l.section))
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line/60 bg-cream/90 backdrop-blur">
+    <header className={`sticky top-0 z-40 border-b backdrop-blur transition-[background-color,box-shadow,border-color] duration-500 ${scrolled ? 'border-line/60 bg-cream/90 shadow-[0_8px_30px_-20px_rgb(51_36_26/0.45)]' : 'border-transparent bg-cream/60'}`}>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Link to="/" className="font-display text-lg font-semibold tracking-tight text-ink">
           Tracolla <span className="font-normal italic text-bark">per chitarra</span>
         </Link>
         <nav aria-label="Principale" className="hidden items-center gap-6 lg:flex">
           {links.map((l) => (
-            <Link key={l.id} to={`/#${l.id}`} className="text-sm font-medium text-bark hover:text-ink">
+            <Link key={l.id} to={`/#${l.id}`} className="nav-link text-sm font-medium text-bark transition-colors hover:text-ink">
               {l.label}
             </Link>
           ))}
@@ -49,10 +56,10 @@ export function Header() {
         </button>
       </div>
       {open && (
-        <nav id="menu-mobile" aria-label="Principale" className="border-t border-line/60 bg-cream px-5 pb-6 lg:hidden">
+        <nav id="menu-mobile" aria-label="Principale" className="menu-in border-t border-line/60 bg-cream px-5 pb-6 lg:hidden">
           <ul className="divide-y divide-line/50">
-            {links.map((l) => (
-              <li key={l.id}>
+            {links.map((l, n) => (
+              <li key={l.id} className="menu-item" style={{ animationDelay: `${n * 45}ms` }}>
                 <Link to={`/#${l.id}`} className="block py-3.5 font-display text-xl text-ink">
                   {l.label}
                 </Link>

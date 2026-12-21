@@ -9,7 +9,7 @@ interface Props {
 export function SectionHeading({ eyebrow, title, intro, align = 'left', id }: Props) {
   const center = align === 'center'
   return (
-    <div className={`mb-10 sm:mb-14 ${center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}`}>
+    <div data-reveal className={`mb-10 sm:mb-14 ${center ? 'mx-auto max-w-2xl text-center' : 'max-w-2xl'}`}>
       {eyebrow && <p className="eyebrow mb-3">{eyebrow}</p>}
       <h2 id={id} className="text-4xl leading-tight font-medium text-ink sm:text-5xl">
         {title}

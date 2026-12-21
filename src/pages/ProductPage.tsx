@@ -31,7 +31,7 @@ export default function ProductPage() {
   const subject = encodeURIComponent(`Informazioni su: ${product.name}`)
 
   return (
-    <article className="mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
+    <article className="page-in mx-auto max-w-6xl px-5 py-8 sm:px-8 sm:py-12">
       <Link to="/#modelli" className="inline-flex items-center gap-2 text-sm font-medium text-bark hover:text-ink">
         <ArrowLeft className="h-4 w-4" /> Tutti i modelli
       </Link>

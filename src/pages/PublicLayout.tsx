@@ -4,6 +4,7 @@ import { Loader2 } from 'lucide-react'
 import { SiteProvider } from '../components/site/SiteContext'
 import { Header } from '../components/site/Header'
 import { Footer } from '../components/site/Footer'
+import { useMotion } from '../lib/motion'
 
 /** Gestisce lo scroll: in cima a ogni nuova pagina, oppure alla sezione indicata da #ancora. */
 function ScrollManager() {
@@ -19,6 +20,11 @@ function ScrollManager() {
     window.scrollTo(0, 0)
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pathname, hash, key])
+  return null
+}
+
+function Motion() {
+  useMotion()
   return null
 }
 
@@ -45,6 +51,7 @@ export default function PublicLayout() {
         return (
           <>
             <ScrollManager />
+            <Motion />
             <a href="#contenuto" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:z-50 focus:rounded focus:bg-paper focus:px-4 focus:py-2">
               Vai al contenuto
             </a>
