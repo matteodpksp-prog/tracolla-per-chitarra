@@ -55,7 +55,7 @@ export function Header() {
         </button>
       </div>
       {open && (
-        <nav id="menu-mobile" aria-label="Principale" className="menu-in border-t border-line/60 bg-cream px-5 pb-6 lg:hidden">
+        <nav id="menu-mobile" aria-label="Principale" className="menu-in max-h-[calc(100dvh-4rem)] overflow-y-auto border-t border-line/60 bg-cream px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] lg:hidden">
           <ul className="divide-y divide-line/50">
             {links.map((l, n) => (
               <li key={l.id} className="menu-item" style={{ animationDelay: `${n * 45}ms` }}>
