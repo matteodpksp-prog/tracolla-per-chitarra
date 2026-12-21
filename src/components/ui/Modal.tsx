@@ -35,7 +35,7 @@ export function Modal({ open, onClose, label, children }: Props) {
       aria-label={label}
       onClose={onClose}
       onClick={(e) => e.target === ref.current && onClose()}
-      className="m-0 h-full max-h-none w-full max-w-none bg-paper p-0 text-ink sm:m-auto sm:h-auto sm:max-h-[92vh] sm:w-[min(64rem,94vw)] sm:rounded-2xl"
+      className="m-0 h-[100dvh] max-h-none w-full max-w-none overflow-y-auto bg-paper p-0 text-ink sm:m-auto sm:h-auto sm:max-h-[92dvh] sm:w-[min(64rem,94vw)] sm:rounded-2xl"
     >
       {open && (
         <div className="relative">

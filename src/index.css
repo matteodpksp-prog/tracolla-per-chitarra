@@ -24,6 +24,7 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -31,6 +32,8 @@
   }
   body {
     @apply bg-cream font-sans text-ink antialiased;
+    min-width: 320px;
+    overflow-x: hidden;
   }
   h1, h2, h3, h4 {
     @apply font-display;
@@ -200,4 +203,35 @@
 @layer components {
   .motion .menu-in { animation: fade-in 0.25s ease; }
   .motion .menu-item { animation: hero-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
+}
+
+/* Mobile: animazioni più brevi e senza spostamenti laterali.
+   Il parallax viene disattivato dal hook nei dispositivi touch. */
+@media (max-width: 639px) {
+  .motion [data-reveal] {
+    transform: translate3d(0, 16px, 0);
+    transition-duration: 0.65s;
+  }
+  .motion [data-reveal='left'],
+  .motion [data-reveal='right'] {
+    transform: translate3d(0, 16px, 0);
+  }
+  .motion [data-reveal='zoom'] {
+    transform: scale(0.97);
+  }
+  .motion .hero-in > * {
+    animation-duration: 0.75s;
+  }
+  .motion .hero-photo {
+    animation-duration: 1s;
+  }
+  .motion .hero-photo img {
+    animation-duration: 24s;
+  }
+  .nudge {
+    animation-duration: 2.6s;
+  }
+  .marquee-track {
+    animation-duration: 28s;
+  }
 }

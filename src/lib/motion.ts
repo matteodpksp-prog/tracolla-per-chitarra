@@ -12,7 +12,12 @@ export function useMotion() {
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const root = document.documentElement
-    if (reduce || !('IntersectionObserver' in window)) return
+    if (reduce) return
+    if (!('IntersectionObserver' in window)) {
+      root.classList.add('motion')
+      document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => el.classList.add('is-visible'))
+      return () => root.classList.remove('motion')
+    }
     root.classList.add('motion')
 
     const io = new IntersectionObserver(
@@ -28,9 +33,14 @@ export function useMotion() {
     )
 
     const parallax = new Set<HTMLElement>()
+    const touchViewport = window.matchMedia('(max-width: 639px)').matches ||
+      window.matchMedia('(hover: none)').matches ||
+      window.matchMedia('(pointer: coarse)').matches
     const scan = (node: ParentNode) => {
       node.querySelectorAll<HTMLElement>('[data-reveal]:not(.is-visible)').forEach((el) => io.observe(el))
-      node.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => parallax.add(el))
+      node.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
+        if (!touchViewport) parallax.add(el)
+      })
     }
     scan(document)
 
