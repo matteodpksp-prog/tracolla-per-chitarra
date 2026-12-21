@@ -6,13 +6,13 @@ import { useEffect, type CSSProperties } from 'react'
  *                    style="--d: 120ms" ne ritarda la comparsa, per gli effetti a cascata;
  *  - [data-parallax] l'elemento scorre un po' più lento della pagina (valore = intensità, es. 0.08).
  * Gli elementi aggiunti dopo (cambio pagina, dati caricati) vengono osservati da soli.
- * Con "riduci movimento" attivo nel sistema non si anima nulla.
+ * Con "riduci movimento" attivo si mantengono solo dissolvenze leggere e si
+ * disattivano gli spostamenti, il parallax e il nastro continuo.
  */
 export function useMotion() {
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
     const root = document.documentElement
-    if (reduce) return
     if (!('IntersectionObserver' in window)) {
       root.classList.add('motion')
       document.querySelectorAll<HTMLElement>('[data-reveal]').forEach((el) => el.classList.add('is-visible'))
@@ -33,7 +33,7 @@ export function useMotion() {
     )
 
     const parallax = new Set<HTMLElement>()
-    const touchViewport = window.matchMedia('(max-width: 639px)').matches ||
+    const touchViewport = reduce || window.matchMedia('(max-width: 639px)').matches ||
       window.matchMedia('(hover: none)').matches ||
       window.matchMedia('(pointer: coarse)').matches
     const scan = (node: ParentNode) => {

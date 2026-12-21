@@ -28,7 +28,6 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
   }
   body {
     @apply bg-cream font-sans text-ink antialiased;
@@ -91,8 +90,8 @@
 
 /* ---------------------------------------------------------------------------
    Animazioni (vedi src/lib/motion.ts). Gli stati nascosti valgono solo quando
-   lo script ha aggiunto la classe .motion: senza JavaScript o con
-   "riduci movimento" tutto resta visibile e fermo.
+   lo script ha aggiunto la classe .motion: senza JavaScript tutto resta visibile;
+   con "riduci movimento" si usano solo dissolvenze leggere.
    ------------------------------------------------------------------------- */
 @layer components {
   .motion [data-reveal] {
@@ -205,25 +204,46 @@
   .motion .menu-item { animation: hero-up 0.45s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 }
 
-/* Mobile: animazioni più brevi e senza spostamenti laterali.
-   Il parallax viene disattivato dal hook nei dispositivi touch. */
+@media (prefers-reduced-motion: reduce) {
+  .motion [data-reveal] {
+    transform: none !important;
+    transition: opacity 0.55s ease !important;
+  }
+  .motion [data-reveal].is-visible { opacity: 1; }
+  .motion .hero-in > * {
+    animation: fade-in 0.65s ease both;
+    animation-delay: calc(var(--i, 0) * 80ms);
+  }
+  .motion .hero-photo { animation: fade-in 0.8s ease both; }
+  .motion .hero-photo img,
+  .nudge,
+  .marquee-track {
+    animation: none !important;
+  }
+  .motion .menu-item { animation: fade-in 0.35s ease both; }
+  dialog[open] { animation: fade-in 0.3s ease; }
+  .lift { transition: none; }
+}
+
+/* Mobile: entrate verticali leggibili e nastro più lento; il parallax è
+   disattivato dal hook sui dispositivi touch. */
 @media (max-width: 639px) {
   .motion [data-reveal] {
-    transform: translate3d(0, 16px, 0);
-    transition-duration: 0.65s;
+    transform: translate3d(0, 22px, 0);
+    transition-duration: 0.9s;
   }
   .motion [data-reveal='left'],
   .motion [data-reveal='right'] {
-    transform: translate3d(0, 16px, 0);
+    transform: translate3d(0, 22px, 0);
   }
   .motion [data-reveal='zoom'] {
     transform: scale(0.97);
   }
   .motion .hero-in > * {
-    animation-duration: 0.75s;
+    animation-duration: 0.9s;
   }
   .motion .hero-photo {
-    animation-duration: 1s;
+    animation-duration: 1.2s;
   }
   .motion .hero-photo img {
     animation-duration: 24s;
@@ -232,6 +252,6 @@
     animation-duration: 2.6s;
   }
   .marquee-track {
-    animation-duration: 28s;
+    animation-duration: 48s;
   }
 }
