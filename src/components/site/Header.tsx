@@ -7,7 +7,6 @@ import type { SectionKey } from '../../lib/types'
 const LINKS: { id: string; label: string; section: SectionKey }[] = [
   { id: 'idea', label: 'L’idea', section: 'idea' },
   { id: 'lavorazione', label: 'Lavorazione', section: 'process' },
-  { id: 'modelli', label: 'Modelli', section: 'models' },
   { id: 'colori', label: 'Colori', section: 'colors' },
   { id: 'dettagli', label: 'Dettagli', section: 'technical' },
   { id: 'chi-sono', label: 'Chi sono', section: 'about' },

@@ -1,10 +1,9 @@
 import { useEffect, useState, type FormEvent, type ReactNode } from 'react'
 import { Link, NavLink, Navigate, Route, Routes } from 'react-router-dom'
-import { ExternalLink, Eye, House, KeyRound, Loader2, LogOut, Package, Palette } from 'lucide-react'
+import { ExternalLink, Eye, House, KeyRound, Loader2, LogOut, Palette } from 'lucide-react'
 import { supabase, isSupabaseConfigured } from '../lib/supabase'
 import { useAdminSession } from '../lib/data'
 import { ToastProvider, useToast } from './ui'
-import { ProductEditor, ProductsList } from './ProductsAdmin'
 import { ColorEditor, ColorsList } from './ColorsAdmin'
 import { HomepageAdmin } from './HomepageAdmin'
 
@@ -156,7 +155,6 @@ function NewPassword({ onDone }: { onDone: () => void }) {
 
 // ---------------------------------------------------------------------------
 const NAV = [
-  { to: '/admin', label: 'Modelli', icon: Package, end: false },
   { to: '/admin/colori', label: 'Colori', icon: Palette, end: false },
   { to: '/admin/homepage', label: 'Homepage', icon: House, end: true },
 ]
@@ -187,10 +185,9 @@ function Dashboard({ email }: { email: string }) {
         <nav aria-label="Dashboard" className="mx-auto flex max-w-5xl gap-1 px-3 sm:px-6">
           {NAV.map(({ to, label, icon: Icon, end }) => (
             <NavLink key={to} to={to} end={end}
-              className={({ isActive }) => {
-                const active = to === '/admin' ? isActive && !location.pathname.match(/\/admin\/(colori|homepage)/) : isActive
-                return `inline-flex items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-semibold ${active ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`
-              }}>
+              className={({ isActive }) =>
+                `inline-flex items-center gap-2 border-b-2 px-3 py-2.5 text-sm font-semibold ${isActive ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`
+              }>
               <Icon className="h-4 w-4" /> {label}
             </NavLink>
           ))}
@@ -198,13 +195,12 @@ function Dashboard({ email }: { email: string }) {
       </header>
       <main className="mx-auto max-w-5xl px-5 py-8 sm:px-8">
         <Routes>
-          <Route index element={<ProductsList />} />
-          <Route path="modelli/:id" element={<ProductEditor />} />
+          <Route index element={<Navigate to="colori" replace />} />
           <Route path="colori" element={<ColorsList />} />
           <Route path="colori/:id" element={<ColorEditor />} />
           <Route path="homepage" element={<HomepageAdmin />} />
           <Route path="account" element={<ChangePassword email={email} />} />
-          <Route path="*" element={<Navigate to="/admin" replace />} />
+          <Route path="*" element={<Navigate to="/admin/colori" replace />} />
         </Routes>
       </main>
     </>

@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowDown, ArrowRight, Mail } from 'lucide-react'
+import { ArrowDown, Mail } from 'lucide-react'
 import { useSite, HiddenBadge } from './SiteContext'
 import { Photo } from '../ui/Photo'
 import { Paragraphs } from '../ui/Paragraphs'
@@ -60,8 +60,8 @@ export function Hero() {
           <div className="stitch my-7 w-24" aria-hidden="true" style={i(3)} />
           <p className="max-w-md text-lg leading-relaxed text-bark" style={i(4)}>{h.description}</p>
           <div style={i(5)}>
-            <Link to="/#modelli" className="btn btn-primary mt-8 !px-7 !py-3.5 uppercase">
-              {h.cta_label || 'Scopri i modelli'} <ArrowDown className="nudge h-4 w-4" />
+            <Link to="/#colori" className="btn btn-primary mt-8 !px-7 !py-3.5 uppercase">
+              {h.cta_label || 'Scopri i colori'} <ArrowDown className="nudge h-4 w-4" />
             </Link>
           </div>
         </div>
@@ -148,75 +148,6 @@ export function Process() {
 }
 
 // ---------------------------------------------------------------------------
-function Swatches({ colors }: { colors: Color[] }) {
-  if (!colors.length) return null
-  return (
-    <div className="flex items-center gap-1.5" aria-label={`Fantasie: ${colors.map((c) => c.name).join(', ')}`}>
-      {colors.map((c) => {
-        const img = mainImage(c.color_images)
-        return (
-          <span key={c.id} title={c.name} className="h-6 w-6 overflow-hidden rounded-full ring-2 ring-paper" style={{ background: c.swatch ?? '#d6c4a6' }}>
-            {img && <Photo path={img.storage_path} alt="" className="h-full w-full scale-[2.5]" />}
-          </span>
-        )
-      })}
-    </div>
-  )
-}
-
-export function Models() {
-  const { data, isVisibleSection } = useSite()
-  const s = data.homepage.models
-  if (!isVisibleSection('models')) return null
-  return (
-    <section id="modelli" aria-labelledby="models-title" className="bg-sand/60">
-      <SectionHidden hidden={!s.is_visible} />
-      <div className={`${wrap} py-20 sm:py-28`}>
-        <SectionHeading id="models-title" eyebrow="La collezione" title={s.content.title} intro={s.content.intro} />
-        {data.products.length === 0 ? (
-          <p className="rounded-2xl border border-dashed border-line p-10 text-center text-bark">
-            I modelli saranno pubblicati a breve. Nel frattempo scrivimi per informazioni!
-          </p>
-        ) : (
-          <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {data.products.map((p, n) => {
-              const img = mainImage(p.product_images)
-              const colors = data.colors.filter((c) => p.product_colors.some((pc) => pc.color_id === c.id))
-              return (
-                <li key={p.id} data-reveal style={stagger(n % 3, 120)}>
-                  <Link to={`/modelli/${p.slug}`} className="lift group block overflow-hidden rounded-2xl bg-paper shadow-sm ring-1 ring-line/60">
-                    <div className="overflow-hidden">
-                      {img ? (
-                        <Photo path={img.storage_path} alt={img.alt || p.name} className="aspect-[4/5] w-full transition-transform duration-700 group-hover:scale-[1.03]" />
-                      ) : (
-                        <div className="flex aspect-[4/5] items-center justify-center bg-sand text-sm text-muted">Foto in arrivo</div>
-                      )}
-                    </div>
-                    <div className="p-6">
-                      <div className="flex items-start justify-between gap-3">
-                        <h3 className="text-2xl font-medium text-ink">{p.name}</h3>
-                        <HiddenBadge hidden={!p.is_visible} />
-                      </div>
-                      {p.short_description && <p className="mt-2 leading-relaxed text-bark">{p.short_description}</p>}
-                      <div className="mt-5 flex items-center justify-between">
-                        <Swatches colors={colors} />
-                        <span className="inline-flex items-center gap-1 text-sm font-semibold text-ink">
-                          Dettagli <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
-                        </span>
-                      </div>
-                    </div>
-                  </Link>
-                </li>
-              )
-            })}
-          </ul>
-        )}
-      </div>
-    </section>
-  )
-}
-
-// ---------------------------------------------------------------------------
 export function AvailabilityBadge({ color }: { color: Color }) {
   if (!color.availability) return null
   const tone =
@@ -252,7 +183,7 @@ export function Colors() {
   if (!isVisibleSection('colors')) return null
   const open = data.colors.find((c) => c.id === openId) ?? null
   return (
-    <section id="colori" aria-labelledby="colors-title">
+    <section id="colori" aria-labelledby="colors-title" className="bg-sand/60">
       <SectionHidden hidden={!s.is_visible} />
       <div className={`${wrap} py-20 sm:py-28`}>
         <SectionHeading id="colors-title" eyebrow="Tessuti e ricami" title={s.content.title} intro={s.content.intro} />

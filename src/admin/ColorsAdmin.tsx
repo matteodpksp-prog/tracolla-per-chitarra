@@ -1,19 +1,48 @@
 import { useCallback, useEffect, useId, useMemo, useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
-import { ArrowLeft, Plus } from 'lucide-react'
+import { ArrowDown, ArrowLeft, ArrowUp, Eye, EyeOff, Pencil, Plus, Trash2 } from 'lucide-react'
 import { supabase } from '../lib/supabase'
-import { deleteStorageFiles, mainImage } from '../lib/images'
+import { deleteStorageFiles, imageUrl, mainImage } from '../lib/images'
 import { slugify } from '../lib/slug'
-import { AVAILABILITY_LABEL, type Availability, type Color, type Product } from '../lib/types'
+import { AVAILABILITY_LABEL, type Availability, type Color } from '../lib/types'
 import { ImageManager } from './ImageManager'
-import { AdminRow, LinkPicker } from './ProductsAdmin'
 import { Field, SaveBar, Spinner, Toggle, useToast } from './ui'
 
-const COLOR_SELECT = '*, color_images(*), product_colors(product_id)'
-const PRODUCT_SELECT = '*, product_images(*), product_colors(color_id)'
+const COLOR_SELECT = '*, color_images(*)'
 
 const errText = (e: { message: string; code?: string }) =>
   e.code === '23505' ? 'Esiste già una fantasia con questo indirizzo (slug): cambialo.' : e.message
+
+function AdminRow(props: {
+  name: string; subtitle?: string; image?: string; visible: boolean; editTo: string
+  onUp?: () => void; onDown?: () => void; onToggle: () => void; onDelete: () => void
+}) {
+  return (
+    <li className="flex items-center gap-3 rounded-xl border border-line/70 bg-paper p-3">
+      <Link to={props.editTo} className="shrink-0">
+        {props.image ? (
+          <img src={imageUrl(props.image)} alt="" className="h-16 w-16 rounded-lg object-cover" />
+        ) : (
+          <div className="h-16 w-16 rounded-lg bg-sand" />
+        )}
+      </Link>
+      <div className="min-w-0 flex-1">
+        <Link to={props.editTo} className="font-display text-lg text-ink hover:underline">{props.name}</Link>
+        <p className="truncate text-sm text-muted">{props.subtitle}</p>
+        {!props.visible && <span className="mt-0.5 inline-block rounded-full bg-terracotta/15 px-2 text-xs font-semibold text-terracotta">Nascosto</span>}
+      </div>
+      <div className="flex flex-wrap items-center justify-end">
+        <button type="button" className="icon-btn" disabled={!props.onUp} onClick={props.onUp} aria-label="Sposta su"><ArrowUp className="h-4 w-4" /></button>
+        <button type="button" className="icon-btn" disabled={!props.onDown} onClick={props.onDown} aria-label="Sposta giù"><ArrowDown className="h-4 w-4" /></button>
+        <button type="button" className="icon-btn" onClick={props.onToggle} aria-label={props.visible ? 'Nascondi dal sito' : 'Mostra sul sito'} title={props.visible ? 'Nascondi dal sito' : 'Mostra sul sito'}>
+          {props.visible ? <Eye className="h-4 w-4" /> : <EyeOff className="h-4 w-4" />}
+        </button>
+        <Link to={props.editTo} className="icon-btn" aria-label="Modifica"><Pencil className="h-4 w-4" /></Link>
+        <button type="button" className="icon-btn hover:!text-terracotta" onClick={props.onDelete} aria-label="Elimina"><Trash2 className="h-4 w-4" /></button>
+      </div>
+    </li>
+  )
+}
 
 // ===========================================================================
 // Elenco fantasie
@@ -105,14 +134,11 @@ export function ColorEditor() {
   const availId = useId()
   const swatchId = useId()
   const [form, setForm] = useState<ColorForm | null>(isNew ? EMPTY : null)
-  const [initial, setInitial] = useState(JSON.stringify({ f: EMPTY, p: [] }))
-  const [products, setProducts] = useState<Product[]>([])
-  const [selected, setSelected] = useState<string[]>([])
+  const [initial, setInitial] = useState(JSON.stringify(EMPTY))
   const [saving, setSaving] = useState(false)
   const [slugTouched, setSlugTouched] = useState(!isNew)
 
   useEffect(() => {
-    supabase.from('products').select(PRODUCT_SELECT).order('sort_order').then(({ data }) => setProducts((data ?? []) as Product[]))
     if (isNew) return
     supabase.from('colors').select(COLOR_SELECT).eq('id', id!).maybeSingle().then(({ data, error }) => {
       if (error || !data) {
@@ -124,14 +150,12 @@ export function ColorEditor() {
         name: c.name, slug: c.slug, description: c.description, details: c.details, embroidery_details: c.embroidery_details,
         availability: c.availability ?? '', swatch: c.swatch ?? '', is_visible: c.is_visible,
       }
-      const p = c.product_colors.map((x) => x.product_id)
       setForm(f)
-      setSelected(p)
-      setInitial(JSON.stringify({ f, p }))
+      setInitial(JSON.stringify(f))
     })
   }, [id, isNew, navigate, toast])
 
-  const dirty = useMemo(() => !!form && JSON.stringify({ f: form, p: selected }) !== initial, [form, selected, initial])
+  const dirty = useMemo(() => !!form && JSON.stringify(form) !== initial, [form, initial])
   if (!form) return <Spinner />
   const set = <K extends keyof ColorForm>(k: K, v: ColorForm[K]) => setForm({ ...form, [k]: v })
 
@@ -161,15 +185,10 @@ export function ColorEditor() {
         return toast('error', errText(res.error))
       }
     }
-    const del = await supabase.from('product_colors').delete().eq('color_id', colorId)
-    const ins = selected.length
-      ? await supabase.from('product_colors').insert(selected.map((product_id) => ({ product_id, color_id: colorId })))
-      : { error: null }
     setSaving(false)
-    if (del.error || ins.error) return toast('error', (del.error ?? ins.error)!.message)
     const saved = { ...form, slug, name: row.name }
     setForm(saved)
-    setInitial(JSON.stringify({ f: saved, p: selected }))
+    setInitial(JSON.stringify(saved))
     toast('ok', isNew ? 'Fantasia creata: ora puoi aggiungere le foto' : 'Fantasia salvata')
     if (isNew) navigate(`/admin/colori/${colorId}`, { replace: true })
   }
@@ -211,12 +230,6 @@ export function ColorEditor() {
             </div>
           </div>
           <Toggle checked={form.is_visible} onChange={(v) => set('is_visible', v)} label="Visibile sul sito" description="Se spenta, la fantasia resta salvata ma non compare sul sito." />
-        </section>
-
-        <section className="card">
-          <LinkPicker legend="Modelli sui quali è disponibile" selected={selected} onChange={setSelected}
-            empty="Non ci sono ancora modelli."
-            options={products.map((p) => ({ id: p.id, name: p.name, image: mainImage(p.product_images)?.storage_path }))} />
         </section>
 
         <section className="card">

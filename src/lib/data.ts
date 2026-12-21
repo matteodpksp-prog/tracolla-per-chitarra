@@ -1,30 +1,26 @@
 import { useCallback, useEffect, useState } from 'react'
 import { buildHomepage } from './defaults'
 import { supabase, isSupabaseConfigured } from './supabase'
-import type { Color, Homepage, Product } from './types'
+import type { Color, Homepage } from './types'
 
 export interface SiteData {
   homepage: Homepage
-  products: Product[]
   colors: Color[]
 }
 
-const PRODUCT_SELECT = '*, product_images(*), product_colors(color_id)'
-const COLOR_SELECT = '*, color_images(*), product_colors(product_id)'
+const COLOR_SELECT = '*, color_images(*)'
 
 /** Legge tutti i contenuti del sito da Supabase (rispettando le policy RLS). */
 export async function fetchSiteData(): Promise<SiteData> {
   if (!isSupabaseConfigured) throw new Error('Supabase non è configurato (variabili VITE_SUPABASE_*).')
-  const [home, products, colors] = await Promise.all([
+  const [home, colors] = await Promise.all([
     supabase.from('homepage_content').select('section, content, is_visible'),
-    supabase.from('products').select(PRODUCT_SELECT).order('sort_order').order('created_at'),
     supabase.from('colors').select(COLOR_SELECT).order('sort_order').order('created_at'),
   ])
-  const err = home.error ?? products.error ?? colors.error
+  const err = home.error ?? colors.error
   if (err) throw new Error(err.message)
   return {
     homepage: buildHomepage(home.data ?? []),
-    products: (products.data ?? []) as Product[],
     colors: (colors.data ?? []) as Color[],
   }
 }

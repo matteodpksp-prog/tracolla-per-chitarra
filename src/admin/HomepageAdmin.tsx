@@ -190,13 +190,12 @@ function SectionFields<K extends SectionKey>({ k, c, set }: { k: K; c: SectionCo
         </>
       )
     }
-    case 'models':
     case 'colors':
       return (
         <>
           <Field label="Titolo" value={val('title')} onChange={txt('title')} />
           <Field label="Introduzione" multiline rows={2} value={val('intro')} onChange={txt('intro')} />
-          <p className="field-hint">{k === 'models' ? 'I modelli si gestiscono dalla scheda «Modelli».' : 'Le fantasie si gestiscono dalla scheda «Colori».'}</p>
+          <p className="field-hint">Le fantasie si gestiscono dalla scheda «Colori».</p>
         </>
       )
     case 'technical':

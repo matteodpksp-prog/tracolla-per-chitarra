@@ -168,8 +168,6 @@
   dialog[open] { animation: dialog-in 0.4s cubic-bezier(0.2, 0.7, 0.2, 1); }
   dialog[open]::backdrop { animation: fade-in 0.4s ease; }
 
-  /* Pagina del modello: ingresso morbido */
-  .page-in { animation: hero-up 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 }
 
 @keyframes hero-up {

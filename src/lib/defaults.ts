@@ -9,13 +9,12 @@ export const DEFAULT_CONTENT: SectionContent = {
     subtitle: 'Realizzate interamente a mano.',
     description:
       'Tracolle artigianali per chitarra, progettate e realizzate personalmente, dalla cucitura alla stampa 3D dei componenti.',
-    cta_label: 'Scopri i modelli',
+    cta_label: 'Scopri i colori',
     image: 'photos/tracolla-2428.jpg',
   },
   announcement: { text: '', link_label: '', link_url: '' },
   idea: { title: 'La nostra idea', body: '', quote: '', images: [] },
   process: { title: 'Come sono realizzate', intro: '', steps: [] },
-  models: { title: 'Scopri i modelli', intro: '' },
   colors: { title: 'Scopri i colori', intro: '' },
   technical: { title: 'Dettagli tecnici', body: '', images: [] },
   about: { title: 'Chi sono', body: '', image: '' },
@@ -34,7 +33,6 @@ export const SECTION_LABELS: Record<SectionKey, string> = {
   announcement: 'Comunicazione',
   idea: 'La nostra idea',
   process: 'Come sono realizzate',
-  models: 'Scopri i modelli',
   colors: 'Scopri i colori',
   technical: 'Dettagli tecnici',
   about: 'Chi sono',
@@ -42,7 +40,7 @@ export const SECTION_LABELS: Record<SectionKey, string> = {
 }
 
 export const SECTION_ORDER: SectionKey[] = [
-  'hero', 'announcement', 'idea', 'process', 'models', 'colors', 'technical', 'about', 'contact',
+  'hero', 'announcement', 'idea', 'process', 'colors', 'technical', 'about', 'contact',
 ]
 
 /** Unisce le righe del DB con i valori di riserva, campo per campo. */

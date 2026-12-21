@@ -1,4 +1,4 @@
-import { About, Announcement, Colors, Contact, Hero, Idea, Marquee, Models, Process, Technical } from '../components/site/Sections'
+import { About, Announcement, Colors, Contact, Hero, Idea, Marquee, Process, Technical } from '../components/site/Sections'
 
 export default function Home() {
   return (
@@ -8,7 +8,6 @@ export default function Home() {
       <Marquee />
       <Idea />
       <Process />
-      <Models />
       <Colors />
       <Technical />
       <About />

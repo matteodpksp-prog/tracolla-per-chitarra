@@ -34,7 +34,6 @@ export function SiteProvider({ children }: { children: (state: 'loading' | 'erro
       ? d
       : {
           homepage: d.homepage,
-          products: d.products.filter((p) => p.is_visible),
           colors: d.colors.filter((c) => c.is_visible),
         }
     return {

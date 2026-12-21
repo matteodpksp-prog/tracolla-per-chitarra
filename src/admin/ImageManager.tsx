@@ -6,17 +6,17 @@ import type { ImageRow } from '../lib/types'
 import { useToast } from './ui'
 
 interface Props {
-  table: 'product_images' | 'color_images'
-  fk: 'product_id' | 'color_id'
+  table: 'color_images'
+  fk: 'color_id'
   ownerId: string
-  /** cartella nello Storage, es. "products/<id>" */
+  /** cartella nello Storage, es. "colors/<id>" */
   folder: string
 }
 
 type Pending = { key: string; preview: string; name: string }
 
 /**
- * Gestione completa delle fotografie di un modello o di una fantasia.
+ * Gestione completa delle fotografie di una fantasia.
  * Ogni azione è salvata subito nel database e nello Storage.
  */
 export function ImageManager({ table, fk, ownerId, folder }: Props) {

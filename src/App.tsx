@@ -1,8 +1,7 @@
 import { lazy, Suspense } from 'react'
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import PublicLayout from './pages/PublicLayout'
 import Home from './pages/Home'
-import ProductPage from './pages/ProductPage'
 import NotFound from './pages/NotFound'
 
 // La dashboard è caricata solo da chi visita /admin: i visitatori non scaricano il suo codice.
@@ -15,7 +14,8 @@ export default function App() {
       <Routes>
         <Route element={<PublicLayout />}>
           <Route index element={<Home />} />
-          <Route path="modelli/:slug" element={<ProductPage />} />
+          {/* vecchi link alla pagina del modello: portano ai colori */}
+          <Route path="modelli/*" element={<Navigate to={{ pathname: '/', hash: '#colori' }} replace />} />
           <Route path="*" element={<NotFound />} />
         </Route>
         <Route

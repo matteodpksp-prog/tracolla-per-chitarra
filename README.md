@@ -3,9 +3,9 @@
 Sito vetrina e dashboard amministrativa privata per le tracolle per chitarra
 realizzate a mano da Matteo (IV Com. Porcia).
 
-- **Sito pubblico**: homepage a sezioni, galleria dei modelli con pagina di
-  dettaglio, sezione «Scopri i colori» con schede delle fantasie, contatti.
-- **Dashboard** (`/admin`): accesso con email e password; gestione di modelli,
+- **Sito pubblico**: homepage a sezioni, sezione «Scopri i colori» con schede
+  delle fantasie, contatti.
+- **Dashboard** (`/admin`): accesso con email e password; gestione di
   fantasie, fotografie e testi della homepage; anteprima dei contenuti nascosti.
 - **Dati e foto** su Supabase: le modifiche dalla dashboard compaiono subito sul
   sito, senza bisogno di un nuovo deploy.
@@ -26,7 +26,7 @@ Stack: React 19, TypeScript, Vite, Tailwind CSS 4, Supabase, Lucide, React Route
 │   ├── lib/             client Supabase, tipi, accesso ai dati, gestione immagini
 │   ├── components/ui/   componenti riutilizzabili (galleria, modale, foto…)
 │   ├── components/site/ sezioni del sito pubblico
-│   ├── pages/           homepage, pagina modello, 404
+│   ├── pages/           homepage, 404
 │   └── admin/           dashboard (caricata solo da chi apre /admin)
 ├── supabase/migrations/
 │   ├── 0001_schema.sql  tabelle, relazioni, Row Level Security, Storage
@@ -38,10 +38,10 @@ Stack: React 19, TypeScript, Vite, Tailwind CSS 4, Supabase, Lucide, React Route
 
 | Tabella            | Contenuto                                                  |
 |--------------------|------------------------------------------------------------|
-| `products`         | modelli (nome, descrizioni, caratteristiche, varianti, visibilità, ordine) |
+| `products`         | modelli (non più usata dal sito: c'è un solo modello)       |
 | `colors`           | fantasie (nome, descrizione, dettagli, ricamo, disponibilità, visibilità) |
-| `product_colors`   | relazione molti-a-molti modelli ↔ fantasie                 |
-| `product_images`   | foto dei modelli (ordine, foto principale)                 |
+| `product_colors`   | modelli ↔ fantasie (non più usata)                          |
+| `product_images`   | foto dei modelli (non più usata)                            |
 | `color_images`     | foto delle fantasie                                        |
 | `homepage_content` | testi, foto e visibilità di ogni sezione della homepage    |
 | `admin_users`      | utenti abilitati alla dashboard                            |
@@ -101,7 +101,7 @@ inclusa nel sito è quella pubblica, protetta dalle regole RLS).
 GitHub Pages è impostato su **Settings → Pages → Deploy from a branch →
 `main` / `docs`**. Indirizzo: <https://matteodpksp-prog.github.io/tracolla-per-chitarra/>
 
-**Le modifiche a modelli, colori, foto e testi fatte dalla dashboard sono subito
+**Le modifiche a colori, foto e testi fatte dalla dashboard sono subito
 online: non serve fare nulla.** Solo se cambi il *codice* del sito:
 
 ```bash
@@ -117,12 +117,10 @@ Dopo circa un minuto GitHub Pages pubblica la nuova versione.
 
 Vai su `https://…/tracolla-per-chitarra/admin` e accedi.
 
-- **Modelli**: crea, modifica, nascondi, riordina o elimina un modello. Dopo il
-  primo salvataggio puoi caricare le foto (anche più di una alla volta),
-  sceglierne la principale (★), riordinarle, sostituirle o eliminarle, e
-  associare le fantasie disponibili.
-- **Colori**: stessa logica per le fantasie, con disponibilità
-  (disponibile / su richiesta / esaurito, oppure non mostrata) e modelli associati.
+- **Colori**: crea, modifica, nascondi, riordina o elimina una fantasia, con
+  disponibilità (disponibile / su richiesta / esaurito, oppure non mostrata).
+  Dopo il primo salvataggio puoi caricare le foto (anche più di una alla
+  volta), sceglierne la principale (★), riordinarle, sostituirle o eliminarle.
 - **Homepage**: testi, immagine di copertina, foto delle sezioni, fasi della
   lavorazione, comunicazione in evidenza, contatti e visibilità di ogni sezione.
 - **Visualizza anteprima**: apre il sito mostrando anche i contenuti nascosti,

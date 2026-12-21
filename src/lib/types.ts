@@ -11,21 +11,6 @@ export interface ImageRow {
   sort_order: number
 }
 
-export interface Product {
-  id: string
-  slug: string
-  name: string
-  short_description: string
-  description: string
-  features: string[]
-  embroidery_notes: string
-  variants: string[]
-  is_visible: boolean
-  sort_order: number
-  product_images: ImageRow[]
-  product_colors: { color_id: string }[]
-}
-
 export interface Color {
   id: string
   slug: string
@@ -38,7 +23,6 @@ export interface Color {
   is_visible: boolean
   sort_order: number
   color_images: ImageRow[]
-  product_colors: { product_id: string }[]
 }
 
 export interface ProcessStep {
@@ -53,7 +37,6 @@ export interface SectionContent {
   announcement: { text: string; link_label: string; link_url: string }
   idea: { title: string; body: string; quote: string; images: string[] }
   process: { title: string; intro: string; steps: ProcessStep[] }
-  models: { title: string; intro: string }
   colors: { title: string; intro: string }
   technical: { title: string; body: string; images: string[] }
   about: { title: string; body: string; image: string }
